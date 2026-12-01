@@ -367,4 +367,88 @@
             </xsl:if>
         </dl>
     </xsl:template>
+
+    <!-- CHANGE: add template for event-entity display -->
+    <xsl:template match="tei:event" name="event_detail">
+        <dl>
+            <xsl:if test="./tei:eventName">
+                <dt>Name</dt>
+                <xsl:for-each select="./tei:eventName">
+                    <dd>
+                        <xsl:value-of select="."/>
+                    </dd>
+                </xsl:for-each>
+            </xsl:if>
+            <xsl:if test="@notBefore-iso">
+                <dt>Datum</dt>
+                <xsl:choose>
+                    <xsl:when test="@notBefore-iso = @notAfter-iso">
+                        <dd>
+                            <xsl:value-of select="@notBefore-iso"/>
+                        </dd>
+                    </xsl:when>
+                    <xsl:when test="@notBefore-iso != @notAfter-iso">
+                        <dd>
+                            <xsl:value-of select="concat(@notBefore-iso, '--', @notAfter-iso)"/>
+                        </dd>
+                    </xsl:when>
+                </xsl:choose>
+            </xsl:if>
+            <xsl:if test="./tei:desc">
+                <dt>Beschreibung</dt>
+                <dd>
+                    <xsl:value-of select="./tei:desc"/>
+                </dd>
+            </xsl:if>
+            <xsl:if test="./tei:idno[@subtype='GND']/text()">
+                <dt>GND</dt>
+                <dd>
+                    <a href="{./tei:idno[@subtype='GND']}">
+                        <xsl:value-of select="tokenize(./tei:idno[@subtype='GND'], '/')[last()]"/>
+                    </a>
+                </dd>
+            </xsl:if>
+            <xsl:if test="./tei:idno[@subtype='WIKIDATA']/text()">
+                <dt>Wikidata</dt>
+                <dd>
+                    <a href="{./tei:idno[@subtype='WIKIDATA']}">
+                        <xsl:value-of select="tokenize(./tei:idno[@subtype='WIKIDATA'], '/')[last()]"/>
+                    </a>
+                </dd>
+            </xsl:if>
+            <xsl:if test="./tei:idno[@subtype='MPR']/text()">
+                <dt>MPR</dt>
+                <dd>
+                    <a href="{./tei:idno[@subtype='MPR']}">
+                        <xsl:value-of select="tokenize(./tei:idno[@subtype='MPR'], '/')[last() - 1]"/>
+                    </a>
+                </dd>
+            </xsl:if>
+            <xsl:if test="./tei:note">
+                <dt>Notiz</dt>
+                <dd>
+                    <xsl:value-of select="./tei:note"/>
+                </dd>
+            </xsl:if>
+            <xsl:if test="@ref">
+                <dt>Referenz-URL</dt>
+                <dd>
+                    <a href="{@ref}">
+                        <xsl:value-of select="@ref"/>
+                    </a>
+                </dd>
+            </xsl:if>
+            <xsl:if test="./tei:noteGrp/tei:note[@type = 'mentions']">
+                <dt>Erwähnt in</dt>
+                <xsl:for-each select="./tei:noteGrp/tei:note[@type = 'mentions']">
+                    <dd>
+                        <a href="{replace(@target, '.xml', '.html')}">
+                            <xsl:value-of select="./text()"/>
+                        </a>
+                    </dd>
+                </xsl:for-each>
+            </xsl:if>
+        </dl>
+    </xsl:template>
+
 </xsl:stylesheet>
