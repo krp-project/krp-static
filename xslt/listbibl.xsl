@@ -61,6 +61,7 @@
                                     <th scope="col">Titel</th>
                                     <th scope="col">Autor</th>
                                     <th scope="col">Datum</th>
+                                    <th scope="col">Erwähnungen</th>
                                     <th scope="col" data-dt-visible="false">ID</th>
                                 </tr>
                             </thead>
@@ -80,6 +81,9 @@
                                         </td>
                                         <td>
                                             <xsl:value-of select=".//tei:date[1]/text()"/>
+                                        </td>
+                                        <td>
+                                            <xsl:value-of select="count(.//tei:note[@type='mentions'])"/>
                                         </td>
                                         <td>
                                             <xsl:value-of select="$id"/>
