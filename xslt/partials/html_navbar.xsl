@@ -52,7 +52,7 @@
                                         <a class="dropdown-item" href="listevent.html">Ereignisse</a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item disabled user-select-none" aria-disabled="true">Werke</a><!-- CHANGE: disable links and prevent selection, remove href, tell screen reader -->
+                                        <a class="dropdown-item" href="listbibl.html">Werke</a>
                                     </li>
                                 </ul>
                             </li>
