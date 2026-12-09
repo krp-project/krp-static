@@ -208,7 +208,7 @@
                             </xsl:for-each>
                         </span>
                     </xsl:when>
-                    <xsl:when test="@type='bibl'">
+                    <xsl:when test="@type='work'">
                         <span class="works">
                             <xsl:apply-templates/>
                             <xsl:for-each select="tokenize(@ref, ' ')">
@@ -262,7 +262,7 @@
                             <xsl:apply-templates/>
                         </span>
                     </xsl:when>
-                    <xsl:when test="@type='bibl'">
+                    <xsl:when test="@type='work'">
                         <span class="works entity" data-bs-toggle="modal" data-bs-target="{@ref}">
                             <xsl:apply-templates/>
                         </span>
