@@ -59,9 +59,9 @@
                             <thead>
                                 <tr>
                                     <th scope="col">Titel</th>
-                                    <th scope="col">Autor</th>
+                                    <th scope="col">Autor:in</th><!-- CHANGE: align with ÖAW guidelines  -->
                                     <th scope="col">Datum</th>
-                                    <th scope="col">Erwähnungen</th>
+                                    <th scope="col">Erwähnungen</th><!-- CHANGE: add in alignment with other indexes -->
                                     <th scope="col" data-dt-visible="false">ID</th>
                                 </tr>
                             </thead>
@@ -77,10 +77,13 @@
                                             </a>
                                         </td>
                                         <td>
-                                            <xsl:value-of select=".//tei:author[1]"/>
+                                            <xsl:for-each select=".//tei:author">
+                                                <xsl:value-of select="tei:persName"/><!-- CHANGE: indicate names of all authors -->
+                                            </xsl:for-each>
+                                            <!-- <xsl:value-of select=".//tei:author[1]"/> -->
                                         </td>
                                         <td>
-                                            <xsl:value-of select=".//tei:date[1]/text()"/>
+                                            <xsl:value-of select=".//tei:date[@type='published']/@when-iso"/>
                                         </td>
                                         <td>
                                             <xsl:value-of select="count(.//tei:note[@type='mentions'])"/>
