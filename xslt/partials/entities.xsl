@@ -25,11 +25,19 @@
                         <xsl:choose>
                             <xsl:when test="@type='book' or @type='doctoral_thesis'">
                                 <xsl:value-of select="./tei:title[@level='m']"/>
-                                <xsl:if test="./tei:date[@type='published']/@when-iso">
-                                    <xsl:value-of select="concat(' (', ./tei:date[@type='published']/@when-iso, ').')"/>
-                                </xsl:if>
                             </xsl:when>
                         </xsl:choose>
+
+                        <xsl:if test="./tei:date[@type='published']/@when-iso">
+                            <xsl:value-of select="'&#32;('"/>
+                            <xsl:if test="./tei:publisher">
+                                <a href="{substring-after(./tei:publisher/@ref, '#')}.html">
+                                    <xsl:value-of select="./tei:publisher"/>
+                                </a>
+                                <xsl:value-of select="'&#32;'"/>
+                            </xsl:if>
+                            <xsl:value-of select="concat(./tei:date[@type='published']/@when-iso, ').')"/>
+                        </xsl:if>
 
                     </p>
 
