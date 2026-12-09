@@ -4,9 +4,37 @@
     version="2.0" exclude-result-prefixes="xsl tei xs">
     <xsl:template match="tei:bibl" name="bibl_detail">
         <dl>
-            <xsl:if test="./tei:author">
-                <dt>Autor*innen</dt>
-                <xsl:for-each select="./tei:author">
+            <!-- CHANGE: provide full citation of work, with format depending on text type -->
+            <xsl:if test="@type">
+                <dt>Referenz</dt>
+                <dd>
+
+                    <p>
+                        
+                        <xsl:if test="./tei:author/tei:persName">
+                            <xsl:for-each select="./tei:author">
+                                <xsl:if test="tei:persName/tei:forename and tei:persName/tei:surname">
+                                    <a href="{substring-after(@ref, '#')}.html">
+                                        <xsl:value-of select="concat(tei:persName/tei:forename, ' ', tei:persName/tei:surname)"/>
+                                    </a>
+                                    <xsl:value-of select="',&#32;'"/>
+                                </xsl:if>
+                            </xsl:for-each>
+                        </xsl:if>
+
+                        <xsl:choose>
+                            <xsl:when test="@type='book' or @type='doctoral_thesis'">
+                                <xsl:value-of select="./tei:title[@level='m']"/>
+                                <xsl:if test="./tei:date[@type='published']/@when-iso">
+                                    <xsl:value-of select="concat(' (', ./tei:date[@type='published']/@when-iso, ').')"/>
+                                </xsl:if>
+                            </xsl:when>
+                        </xsl:choose>
+
+                    </p>
+
+                </dd>
+                <!-- <xsl:for-each select="./tei:author">
                     <dd>
                         <xsl:choose>
                             <xsl:when test="@key">
@@ -20,15 +48,15 @@
                         </xsl:choose>
 
                     </dd>
-                </xsl:for-each>
+                </xsl:for-each> -->
             </xsl:if>
-            <xsl:if test="./tei:date">
+            <!-- <xsl:if test="./tei:date">
                 <dt>Datum</dt>
                 <dd>
                     <xsl:value-of select="./tei:date"/>
                 </dd>
-            </xsl:if>
-            <xsl:if test="./tei:idno">
+            </xsl:if> -->
+            <!-- <xsl:if test="./tei:idno">
                 <dt>Identifiers</dt>
                 <xsl:for-each select="./tei:idno">
                     <dd>
@@ -44,6 +72,15 @@
                         </xsl:choose>
                     </dd>
                 </xsl:for-each>
+                 </xsl:if> -->
+            <!-- CHANGE: model identifier-display after akademie-static -->
+            <xsl:if test="./tei:idno[@subtype='MPR']/text()">
+                <dt>MPR</dt>
+                <dd>
+                    <a href="{./tei:idno[@subtype='MPR']}">
+                        <xsl:value-of select="tokenize(./tei:idno[@subtype='MPR'], '/')[last() - 1]"/>
+                    </a>
+                </dd>
             </xsl:if>
             <xsl:if test="./tei:noteGrp/tei:note[@type = 'mentions']">
                 <dt>Erwähnt in</dt>
