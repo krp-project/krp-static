@@ -4,39 +4,69 @@
     version="2.0" exclude-result-prefixes="xsl tei xs">
     <xsl:template match="tei:bibl" name="bibl_detail">
         <dl>
-            <!-- CHANGE: provide full citation of work, with format depending on text type -->
+            <!-- CHANGE: provide full citation of work, with format depending on text type;
+                 for now, this follows the conventions of https://gonline.univie.ac.at/fileadmin/user_upload/gonline/Schreibprozess/Zitierregeln_IfGeschichte_2025.pdf-->
             <xsl:if test="@type">
                 <dt>Referenz</dt>
                 <dd>
 
                     <p>
-                        
+                        <!-- always start with author(s) -->
                         <xsl:if test="./tei:author/tei:persName">
                             <xsl:for-each select="./tei:author">
-                                <xsl:if test="tei:persName/tei:forename and tei:persName/tei:surname">
-                                    <a href="{substring-after(@ref, '#')}.html">
-                                        <xsl:value-of select="concat(tei:persName/tei:forename, ' ', tei:persName/tei:surname)"/>
-                                    </a>
-                                    <xsl:value-of select="',&#32;'"/>
-                                </xsl:if>
+                                <a href="{substring-after(@ref, '#')}.html">
+                                    <xsl:choose>
+                                        <xsl:when test="tei:persName/tei:forename and tei:persName/tei:surname">
+                                            <xsl:value-of select="concat(tei:persName/tei:forename, '&#32;')"/>
+                                            <span class="italic">
+                                                <xsl:value-of select="tei:persName/tei:surname"/>
+                                            </span>
+                                        </xsl:when>
+                                        <xsl:otherwise>
+                                            <span class="italic">
+                                                <xsl:value-of select="tei:persName"/>
+                                            </span>
+                                        </xsl:otherwise>
+                                    </xsl:choose>
+                                </a>
+                                <xsl:value-of select="',&#32;'"/>
                             </xsl:for-each>
                         </xsl:if>
 
                         <xsl:choose>
+                            <!-- monograph title for monographs -->
                             <xsl:when test="@type='book' or @type='doctoral_thesis'">
                                 <xsl:value-of select="./tei:title[@level='m']"/>
                             </xsl:when>
+                            <xsl:when test="@type='article_in_collection' or @type='article_in_journal'">
+                                <xsl:value-of select="./tei:title[@level='a']"/>
+                                <xsl:value-of select="concat('.&#32;In:&#32;', ./tei:title[@level='m'])"/>
+                            </xsl:when>
                         </xsl:choose>
 
-                        <xsl:if test="./tei:date[@type='published']/@when-iso">
-                            <xsl:value-of select="'&#32;('"/>
-                            <xsl:if test="./tei:publisher">
-                                <a href="{substring-after(./tei:publisher/@ref, '#')}.html">
-                                    <xsl:value-of select="./tei:publisher"/>
-                                </a>
-                                <xsl:value-of select="'&#32;'"/>
+                        <!-- if not journal article, add publication info in brackets -->
+                        <xsl:if test="@type='book' or @type='doctoral_thesis' or @type='article_in_collection' or @type='encyclopedia_entry'">
+                            <xsl:if test="./tei:date[@type='published']/@when-iso or ./tei:publisher or ./tei:title[@level='s']">
+                                <xsl:value-of select="'&#32;('"/>
+                                <xsl:if test="./tei:title[@level='s']">
+                                    <xsl:value-of select="./tei:title[@level='s']"/>
+                                    <xsl:if test="./tei:biblScope[@unit='volume']">
+                                        <xsl:value-of select="',&#32;'"/>
+                                        <xsl:value-of select="./tei:biblScope[@unit='volume']"/>
+                                    </xsl:if>
+                                    <xsl:value-of select="',&#32;'"/>
+                                </xsl:if>
+                                <xsl:if test="./tei:date[@type='published']/@when-iso">
+                                    <xsl:if test="./tei:publisher">
+                                        <a href="{substring-after(./tei:publisher/@ref, '#')}.html">
+                                            <xsl:value-of select="./tei:publisher"/>
+                                        </a>
+                                        <xsl:value-of select="'&#32;'"/>
+                                    </xsl:if>
+                                    <xsl:value-of select="./tei:date[@type='published']/@when-iso"/>
+                                </xsl:if>
+                                <xsl:value-of select="').'"/>
                             </xsl:if>
-                            <xsl:value-of select="concat(./tei:date[@type='published']/@when-iso, ').')"/>
                         </xsl:if>
 
                     </p>
@@ -82,6 +112,26 @@
                 </xsl:for-each>
                  </xsl:if> -->
             <!-- CHANGE: model identifier-display after akademie-static -->
+            <xsl:if test="./tei:idno[@subtype='DOI']/text()">
+                <dt>DOI</dt>
+                <dd>
+                    <a href="{./tei:idno[@subtype='DOI']}">
+                        <xsl:value-of select="./tei:idno[@subtype='DOI']"/>
+                    </a>
+                </dd>
+            </xsl:if>
+            <xsl:if test="./tei:idno[@type='ISSN']/text()">
+                <dt>ISSN</dt>
+                <dd>
+                    <xsl:value-of select="./tei:idno[@type='ISSN']"/>
+                </dd>
+            </xsl:if>
+            <xsl:if test="./tei:idno[@type='ISBN']/text()">
+                <dt>ISBN</dt>
+                <dd>
+                    <xsl:value-of select="./tei:idno[@type='ISBN']"/>
+                </dd>
+            </xsl:if>
             <xsl:if test="./tei:idno[@subtype='MPR']/text()">
                 <dt>MPR</dt>
                 <dd>
