@@ -38,9 +38,35 @@
                             <xsl:when test="@type='book' or @type='doctoral_thesis'">
                                 <xsl:value-of select="./tei:title[@level='m']"/>
                             </xsl:when>
+                            <!-- both titles plus editors for other text types -->
                             <xsl:when test="@type='article_in_collection' or @type='article_in_journal'">
                                 <xsl:value-of select="./tei:title[@level='a']"/>
-                                <xsl:value-of select="concat('.&#32;In:&#32;', ./tei:title[@level='m'])"/>
+                                <xsl:value-of select="'.&#32;In:&#32;'"/>
+                                <xsl:if test="./tei:editor/tei:persName">
+                                    <xsl:variable name="editor-no" as="xs:integer" select="count(tei:editor)"/>
+                                    <xsl:for-each select="./tei:editor">
+                                        <a href="{substring-after(@ref, '#')}.html">
+                                            <xsl:choose>
+                                                <xsl:when test="tei:persName/tei:forename and tei:persName/tei:surname">
+                                                    <xsl:value-of select="concat(tei:persName/tei:forename, '&#32;')"/>
+                                                    <span class="italic">
+                                                        <xsl:value-of select="tei:persName/tei:surname"/>
+                                                    </span>
+                                                </xsl:when>
+                                                <xsl:otherwise>
+                                                    <span class="italic">
+                                                        <xsl:value-of select="tei:persName"/>
+                                                    </span>
+                                                </xsl:otherwise>
+                                            </xsl:choose>
+                                        </a>
+                                        <xsl:if test="($editor-no > 1) and ($editor-no > position())">
+                                            <xsl:value-of select="', '"/>
+                                        </xsl:if>
+                                    </xsl:for-each>
+                                    <xsl:value-of select="'&#32;(Hg.),&#32;'"/>
+                                </xsl:if>
+                                <xsl:value-of select="./tei:title[@level='m']"/>
                             </xsl:when>
                         </xsl:choose>
 
