@@ -56,7 +56,7 @@
                                     <!-- <th scope="col" tabulator-headerFilter="input">Titel</th>
                                     <th scope="col" tabulator-headerFilter="input">Dateinname</th> -->
                                     <th scope="col">Titel</th>
-                                    <th scope="col" data-dt-visible="false">titel_</th>
+                                    <!-- <th scope="col" data-dt-visible="false">titel_</th> --><!-- CHANGE: not needed with DataTables anymore -->
                                     <th scope="col">Dateinname</th>
                                     <th scope="col" data-dt-visible="false">ID</th>
                                 </tr>
@@ -90,10 +90,10 @@
                                                     select=".//tei:titleStmt/tei:title[2]/text()"/>
                                             </a>
                                         </td>
-                                        <!-- CHANGE: add hidden titel_ data -->
-                                        <td>
+                                        <!-- CHANGE: not needed with DataTables anymore -->
+                                        <!-- <td>
                                             <xsl:value-of select=".//tei:titleStmt/tei:title[2]/text()"/>
-                                        </td>
+                                        </td> -->
                                         <td>
                                             <xsl:value-of select="tokenize($full_path, '/')[last()]"
                                             />
