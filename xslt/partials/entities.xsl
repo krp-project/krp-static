@@ -138,7 +138,7 @@
                                     <xsl:value-of select="./tei:biblScope[@unit='page']/@to"/>
                                 </xsl:when>
                                 <xsl:when test="./tei:biblScope[@unit='page']/@to != ./tei:biblScope[@unit='page']/@from">
-                                    <xsl:value-of select="concat(./tei:biblScope[@unit='page']/@to, '-', ./tei:biblScope[@unit='page']/@from)"/>
+                                    <xsl:value-of select="concat(./tei:biblScope[@unit='page']/@from, '-', ./tei:biblScope[@unit='page']/@to)"/>
                                 </xsl:when>
                                 <xsl:otherwise>
                                     <xsl:value-of select="./tei:biblScope[@unit='page']"/>
