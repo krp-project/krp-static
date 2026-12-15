@@ -7,7 +7,7 @@ Static Website of the [Minutes of the Austrian Cabinet Council 1919–1920](http
 
 ## Initial (one time) setup
 
-* run `./fetch_data.sh`
+* run `./shellscripts/fetch_data.sh`
 * run `ant`
 
 ## Set up GitHub repo

@@ -11,7 +11,7 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-RUN ./fetch_data.sh && ant
+RUN ./shellscripts/fetch_data.sh && ant
 
 FROM nginx AS runtime
 
