@@ -77,8 +77,13 @@
                                             </a>
                                         </td>
                                         <td>
+                                            <xsl:variable name="author-no" as="xs:integer" select="count(.//tei:author)"/>
                                             <xsl:for-each select=".//tei:author">
-                                                <xsl:value-of select="tei:persName"/><!-- CHANGE: indicate names of all authors -->
+                                                <!-- CHANGE: indicate names of all authors, separated by commas -->
+                                                <xsl:value-of select="normalize-space(tei:persName)"/>
+                                                <xsl:if test="($author-no > 1) and ($author-no > position())">
+                                                    <xsl:value-of select="', '"/>
+                                                </xsl:if>
                                             </xsl:for-each>
                                             <!-- <xsl:value-of select=".//tei:author[1]"/> -->
                                         </td>
